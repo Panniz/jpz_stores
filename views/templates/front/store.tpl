@@ -58,7 +58,7 @@
       </div>
       {/if}
 
-      <aside class="{if $jpz_has_main}col-lg-5{else}col-lg-6{/if}">
+      <aside class="{if $jpz_has_main}col-lg-5{elseif $jpz_store.map}col-lg-6{else}col-lg-6 mx-auto{/if}">
         <div class="jpz-store__card card">
           <div class="card-body">
             <h2 class="h5">{l s='Address and contacts' d='Modules.Jpzstores.Shop'}</h2>
@@ -112,12 +112,12 @@
           </div>
         </div>
 
-        {if $jpz_has_main}
+        {if $jpz_has_main && $jpz_store.map}
           {include file='module:jpz_stores/views/templates/front/_map.tpl'}
         {/if}
       </aside>
 
-      {if !$jpz_has_main}
+      {if !$jpz_has_main && $jpz_store.map}
         <div class="col-lg-6">
           {include file='module:jpz_stores/views/templates/front/_map.tpl'}
         </div>

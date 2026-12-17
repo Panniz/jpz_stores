@@ -22,39 +22,31 @@
   width: 100%;
 }
 
-.jpz-store__map iframe {
-  border: 0;
-  border-radius: .375rem;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-}
-
 .jpz-store__brand-list .list-inline-item {
   margin-bottom: .5rem;
 }
 
-/* Senza foto né testo: la mappa occupa la colonna accanto alla scheda. */
-.jpz-store__map--panel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  min-height: 20rem;
-  padding: 2rem;
-  text-align: center;
+.jpz-store__map-link {
+  position: relative;
+}
+
+.jpz-store__map-link img {
   border: 1px solid var(--bs-border-color, #dee2e6);
-  border-radius: .5rem;
-  background: var(--bs-light, #f8f9fa);
 }
 
-.jpz-store__map--panel iframe {
-  height: 100%;
-  min-height: 20rem;
-  aspect-ratio: auto;
+.jpz-store__map-cta {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  padding: .375rem .75rem;
+  border-radius: .375rem;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  color: #212121;
+  font-size: .875rem;
 }
 
-.jpz-store__map--panel.is-loaded {
-  padding: 0;
-  overflow: hidden;
+.jpz-store__map-link:hover .jpz-store__map-cta,
+.jpz-store__map-link:focus .jpz-store__map-cta {
+  text-decoration: underline;
 }

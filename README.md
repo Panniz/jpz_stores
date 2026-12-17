@@ -9,7 +9,7 @@ Modulo PrestaShop 9 che crea una pagina per ogni negozio fisico, per la ricerca 
 - Dati strutturati JSON-LD `ShoeStore` generati dai dati sopra: indirizzo, coordinate, orari (`openingHoursSpecification`, letti dal testo degli orari tipo `09:00 - 12:30`), telefono, foto, brand, `sameAs` verso la scheda Google, `hasMap`, `parentOrganization`. Il BreadcrumbList lo stampa già il tema.
 - `hreflang` con lo slug giusto per ogni lingua; uno slug di un'altra lingua fa 301 all'indirizzo corretto.
 - Pagina spenta: 404 per i visitatori, visibile solo dal link "Anteprima" del back office (token HMAC, `noindex`).
-- Mappa Google caricata solo al clic del visitatore (nessuna richiesta a Google prima); pulsante "Indicazioni stradali" verso Google Maps.
+- Mappa statica sempre visibile: un'immagine composta sul server con le tessere di OpenStreetMap e un segnaposto sulle coordinate del negozio, salvata in `img/jpz_stores/map-<negozio>-<hash>.png/.webp`. Si crea alla prima visita e si rigenera solo se cambiano le coordinate; se le tessere non si scaricano riprova dopo un'ora e intanto la pagina resta senza mappa. Il visitatore non contatta servizi terzi (niente cookie, niente consenso); il clic apre Google Maps con le indicazioni stradali.
 - Foto caricate ridisegnate con GD in 1600 e 800 px, JPEG + WebP, in `img/jpz_stores/`: l'originale non si salva, quindi spariscono EXIF e posizione GPS; la rotazione EXIF dei telefoni viene applicata prima.
 - Hook:
   - `displayStorePageLink` (personalizzato): link "Scopri il negozio" da usare nel tema, es. in `templates/cms/stores.tpl`:

@@ -27,72 +27,76 @@
         <target>Geschäft entdecken</target>
       </trans-unit>
       <trans-unit id="7" approved="yes">
-        <source>Get directions</source>
-        <target>Route planen</target>
-      </trans-unit>
-      <trans-unit id="8" approved="yes">
-        <source>Inside the store</source>
-        <target>Im Geschäft</target>
-      </trans-unit>
-      <trans-unit id="9" approved="yes">
-        <source>Opening hours</source>
-        <target>Öffnungszeiten</target>
-      </trans-unit>
-      <trans-unit id="10" approved="yes">
-        <source>Our other stores</source>
-        <target>Unsere anderen Geschäfte</target>
-      </trans-unit>
-      <trans-unit id="11" approved="yes">
-        <source>Our stores</source>
-        <target>Unsere Geschäfte</target>
-      </trans-unit>
-      <trans-unit id="12" approved="yes">
-        <source>Preview: this page is not published yet.</source>
-        <target>Vorschau: Diese Seite ist noch nicht veröffentlicht.</target>
-      </trans-unit>
-      <trans-unit id="13" approved="yes">
-        <source>Reviews on Google</source>
-        <target>Bewertungen auf Google</target>
-      </trans-unit>
-      <trans-unit id="14" approved="yes">
-        <source>Show map</source>
-        <target>Karte anzeigen</target>
-      </trans-unit>
-      <trans-unit id="15" approved="yes">
-        <source>The map is provided by Google Maps: it is loaded only if you ask for it, and Google may set its own cookies.</source>
-        <target>Die Karte stammt von Google Maps: Sie wird nur auf Wunsch geladen, und Google kann eigene Cookies setzen.</target>
-      </trans-unit>
-      <trans-unit id="16" approved="yes">
-        <source>today</source>
-        <target>heute</target>
-      </trans-unit>
-      <trans-unit id="17" approved="yes">
-        <source>Monday</source>
-        <target>Montag</target>
-      </trans-unit>
-      <trans-unit id="18" approved="yes">
-        <source>Tuesday</source>
-        <target>Dienstag</target>
-      </trans-unit>
-      <trans-unit id="19" approved="yes">
-        <source>Wednesday</source>
-        <target>Mittwoch</target>
-      </trans-unit>
-      <trans-unit id="20" approved="yes">
-        <source>Thursday</source>
-        <target>Donnerstag</target>
-      </trans-unit>
-      <trans-unit id="21" approved="yes">
         <source>Friday</source>
         <target>Freitag</target>
       </trans-unit>
-      <trans-unit id="22" approved="yes">
+      <trans-unit id="8" approved="yes">
+        <source>Get directions</source>
+        <target>Route planen</target>
+      </trans-unit>
+      <trans-unit id="9" approved="yes">
+        <source>Inside the store</source>
+        <target>Im Geschäft</target>
+      </trans-unit>
+      <trans-unit id="10" approved="yes">
+        <source>Map: where to find %store%</source>
+        <target>Karte: So finden Sie %store%</target>
+      </trans-unit>
+      <trans-unit id="11" approved="yes">
+        <source>Monday</source>
+        <target>Montag</target>
+      </trans-unit>
+      <trans-unit id="12" approved="yes">
+        <source>Open in Google Maps</source>
+        <target>In Google Maps öffnen</target>
+      </trans-unit>
+      <trans-unit id="13" approved="yes">
+        <source>OpenStreetMap contributors</source>
+        <target>OpenStreetMap-Mitwirkende</target>
+      </trans-unit>
+      <trans-unit id="14" approved="yes">
+        <source>Opening hours</source>
+        <target>Öffnungszeiten</target>
+      </trans-unit>
+      <trans-unit id="15" approved="yes">
+        <source>Our other stores</source>
+        <target>Unsere anderen Geschäfte</target>
+      </trans-unit>
+      <trans-unit id="16" approved="yes">
+        <source>Our stores</source>
+        <target>Unsere Geschäfte</target>
+      </trans-unit>
+      <trans-unit id="17" approved="yes">
+        <source>Preview: this page is not published yet.</source>
+        <target>Vorschau: Diese Seite ist noch nicht veröffentlicht.</target>
+      </trans-unit>
+      <trans-unit id="18" approved="yes">
+        <source>Reviews on Google</source>
+        <target>Bewertungen auf Google</target>
+      </trans-unit>
+      <trans-unit id="19" approved="yes">
         <source>Saturday</source>
         <target>Samstag</target>
       </trans-unit>
-      <trans-unit id="23" approved="yes">
+      <trans-unit id="20" approved="yes">
         <source>Sunday</source>
         <target>Sonntag</target>
+      </trans-unit>
+      <trans-unit id="21" approved="yes">
+        <source>Thursday</source>
+        <target>Donnerstag</target>
+      </trans-unit>
+      <trans-unit id="22" approved="yes">
+        <source>Tuesday</source>
+        <target>Dienstag</target>
+      </trans-unit>
+      <trans-unit id="23" approved="yes">
+        <source>Wednesday</source>
+        <target>Mittwoch</target>
+      </trans-unit>
+      <trans-unit id="24" approved="yes">
+        <source>today</source>
+        <target>heute</target>
       </trans-unit>
     </body>
   </file>

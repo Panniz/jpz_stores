@@ -8,6 +8,7 @@ use Configuration;
 use Context;
 use Country;
 use Jpz\Stores\Hours\OpeningHoursParser;
+use Jpz\Stores\Image\StaticMapRenderer;
 use Jpz\Stores\Image\StorePhotoStorage;
 use Jpz\Stores\Repository\StorePageRepository;
 use Jpz\Stores\Schema\StoreSchemaBuilder;
@@ -42,6 +43,7 @@ final class StorePagePresenter
         private readonly StorePhotoStorage $photos = new StorePhotoStorage(),
         private readonly OpeningHoursParser $hoursParser = new OpeningHoursParser(),
         private readonly StoreSchemaBuilder $schemaBuilder = new StoreSchemaBuilder(),
+        private readonly StaticMapRenderer $mapRenderer = new StaticMapRenderer(),
     ) {
     }
 
@@ -145,7 +147,7 @@ final class StorePagePresenter
             'brands' => $brands,
             'google_business_url' => $page['google_business_url'],
             'directions_url' => $directionsUrl,
-            'map_embed_url' => 'https://www.google.com/maps?' . http_build_query(['q' => $mapQuery, 'output' => 'embed']),
+            'map' => $this->presentMap($idStore, $store),
             'other_stores' => array_values(array_filter(
                 $this->presentCards($idLang),
                 static fn (array $card): bool => $card['id_store'] !== $idStore
@@ -291,6 +293,34 @@ final class StorePagePresenter
         }
 
         return $row;
+    }
+
+    /**
+     * Mappa statica (creata alla prima richiesta, poi letta da disco).
+     *
+     * @return array{png: string, webp: string|null, width: int, height: int}|null
+     */
+    public function presentMap(int $idStore, Store $store): ?array
+    {
+        $latitude = $this->coordinate($store->latitude);
+        $longitude = $this->coordinate($store->longitude);
+        if ($latitude === null || $longitude === null) {
+            return null;
+        }
+
+        $name = $this->mapRenderer->ensure($idStore, (float) $latitude, (float) $longitude);
+        if ($name === null) {
+            return null;
+        }
+
+        $webp = is_file($this->photos->getDirectory() . $name . '.webp');
+
+        return [
+            'png' => $this->absolute($this->getLink()->getMediaLink(_PS_IMG_ . 'jpz_stores/' . $name . '.png')),
+            'webp' => $webp ? $this->absolute($this->getLink()->getMediaLink(_PS_IMG_ . 'jpz_stores/' . $name . '.webp')) : null,
+            'width' => StaticMapRenderer::WIDTH,
+            'height' => StaticMapRenderer::HEIGHT,
+        ];
     }
 
     /**

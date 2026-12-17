@@ -42,7 +42,7 @@ class Jpz_Stores extends Module
     {
         $this->name = 'jpz_stores';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.1';
+        $this->version = '1.1.0';
         $this->author = 'Jacopo Zane';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -197,7 +197,6 @@ class Jpz_Stores extends Module
         $controller = $this->context->controller;
         if ($controller instanceof FrontController) {
             $controller->registerStylesheet('jpz-stores', 'modules/' . $this->name . '/views/css/front.css');
-            $controller->registerJavascript('jpz-stores', 'modules/' . $this->name . '/views/js/front.js', ['attributes' => 'defer']);
         }
     }
 

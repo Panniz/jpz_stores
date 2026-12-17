@@ -2,7 +2,7 @@
 <module>
     <name>jpz_stores</name>
     <displayName><![CDATA[JPZ Pagine negozi]]></displayName>
-    <version><![CDATA[1.0.1]]></version>
+    <version><![CDATA[1.1.0]]></version>
     <description><![CDATA[Una pagina per ogni negozio fisico, con orari, mappa, foto, brand e dati strutturati ShoeStore.]]></description>
     <author><![CDATA[Jacopo Zane]]></author>
     <tab><![CDATA[front_office_features]]></tab>
