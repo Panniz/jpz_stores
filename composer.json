@@ -1,0 +1,22 @@
+{
+    "name": "jacopo/jpz_stores",
+    "description": "Una pagina per ogni negozio fisico, con dati strutturati ShoeStore.",
+    "type": "prestashop-module",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Jacopo Zane"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Jpz\\Stores\\": "src/"
+        }
+    },
+    "config": {
+        "prepend-autoloader": false
+    }
+}

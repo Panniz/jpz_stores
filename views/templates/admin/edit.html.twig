@@ -1,0 +1,93 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+
+{% block content %}
+  {{ form_start(form, {attr: {class: 'jpz-stores-edit'}}) }}
+
+  <div class="card">
+    <h3 class="card-header">
+      <i class="material-icons">store</i>
+      {{ store.name }}
+      <span class="float-right">
+        {% if previewUrl %}
+          <a class="btn btn-outline-secondary btn-sm" href="{{ previewUrl }}" target="_blank" rel="noopener">Anteprima</a>
+        {% endif %}
+        <a class="btn btn-link btn-sm" href="{{ storeAdminUrl }}">Indirizzo, orari e telefono</a>
+      </span>
+    </h3>
+    <div class="card-body">
+      <div class="form-wrapper">
+        {{ form_row(form.active) }}
+        {{ form_row(form.slug) }}
+        {{ form_row(form.title) }}
+        {{ form_row(form.meta_title) }}
+        {{ form_row(form.meta_description) }}
+        {{ form_row(form.content) }}
+        {{ form_row(form.google_business_url) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-header"><i class="material-icons">photo_library</i> Foto</h3>
+    <div class="card-body">
+      <div class="form-wrapper">
+        {% for photo in form.photos %}
+          <div class="row mb-4 pb-3 border-bottom">
+            <div class="col-md-3">
+              {% set idPhoto = photo.vars.value.id_photo %}
+              {% if previews[idPhoto] is defined %}
+                <img src="{{ previews[idPhoto] }}" alt="" class="img-thumbnail" loading="lazy">
+              {% endif %}
+            </div>
+            <div class="col-md-9">
+              {{ form_widget(photo.id_photo) }}
+              {{ form_row(photo.legend) }}
+              {{ form_row(photo.position) }}
+              {{ form_row(photo.delete) }}
+            </div>
+          </div>
+        {% endfor %}
+        {{ form_row(form.new_photos) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="card-header"><i class="material-icons">sell</i> Brand</h3>
+    <div class="card-body">
+      <div class="form-wrapper jpz-stores-brands">
+        {{ form_row(form.manufacturers) }}
+      </div>
+    </div>
+  </div>
+
+  {{ form_rest(form) }}
+
+  <div class="card">
+    <div class="card-footer d-flex justify-content-between">
+      <a class="btn btn-outline-secondary" href="{{ path('jpz_stores_index') }}">{{ 'Back to list'|trans({}, 'Admin.Actions') }}</a>
+      <button type="submit" class="btn btn-primary">{{ 'Save'|trans({}, 'Admin.Actions') }}</button>
+    </div>
+  </div>
+
+  {{ form_end(form) }}
+{% endblock %}
+
+{% block stylesheets %}
+  {{ parent() }}
+  <style>
+    .jpz-stores-brands .form-check { display: inline-block; min-width: 14rem; }
+  </style>
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+  <script>
+    $(() => {
+      // TranslatableType riporta la classe autoload_rte anche sul contenitore della
+      // lingua: tolta da lì, l'editor parte una volta sola, sulla textarea.
+      document.querySelectorAll('.js-locale-input.autoload_rte').forEach((el) => el.classList.remove('autoload_rte'));
+      window.prestashop.component.initComponents(['TranslatableField', 'TranslatableInput', 'TinyMCEEditor']);
+    });
+  </script>
+{% endblock %}

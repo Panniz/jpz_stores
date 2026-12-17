@@ -1,0 +1,34 @@
+.jpz-store__contacts li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+
+.jpz-store__hours th {
+  font-weight: 400;
+  padding-left: 0;
+}
+
+.jpz-store__today th,
+.jpz-store__today td {
+  font-weight: 700;
+}
+
+.jpz-store__thumb,
+.jpz-stores-home__photo {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+.jpz-store__map iframe {
+  border: 0;
+  border-radius: .375rem;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.jpz-store__brand-list .list-inline-item {
+  margin-bottom: .5rem;
+}

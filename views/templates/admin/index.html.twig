@@ -1,0 +1,77 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+
+{% block content %}
+  <div class="card">
+    <h3 class="card-header">
+      <i class="material-icons">store</i>
+      Pagine dei negozi
+    </h3>
+    <div class="card-body">
+      <p>
+        Indirizzo, orari, telefono, email e coordinate si modificano in
+        <a href="{{ storesAdminUrl }}">Parametri negozio &gt; Contatti &gt; Negozi</a>:
+        la pagina e i dati strutturati per Google li prendono da lì.
+        Qui si scrivono i testi, le foto, i brand e il link alla scheda Google.
+      </p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Negozio</th>
+            <th>Città</th>
+            <th>Pagina</th>
+            <th>Indirizzo</th>
+            <th class="text-right">Azioni</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for store in stores %}
+            <tr>
+              <td>
+                {{ store.name }}
+                {% if not store.store_active %}<span class="badge badge-warning">negozio disattivato</span>{% endif %}
+              </td>
+              <td>{{ store.city }}</td>
+              <td>
+                {% if store.page_active and store.store_active %}
+                  <span class="badge badge-success">pubblicata</span>
+                {% else %}
+                  <span class="badge badge-secondary">spenta</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if store.url %}<code>{{ store.url }}</code>{% else %}&mdash;{% endif %}
+              </td>
+              <td class="text-right">
+                {% if store.preview_url %}
+                  <a class="btn btn-link" href="{{ store.preview_url }}" target="_blank" rel="noopener">Anteprima</a>
+                {% endif %}
+                <a class="btn btn-primary" href="{{ path('jpz_stores_edit', {storeId: store.id_store}) }}">Modifica</a>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5">Nessun negozio: aggiungili prima in Parametri negozio &gt; Contatti &gt; Negozi.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <form method="post" action="{{ path('jpz_stores_settings') }}" class="card">
+    <h3 class="card-header">
+      <i class="material-icons">home</i>
+      Blocco in home
+    </h3>
+    <div class="card-body">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="jpz-stores-home-block" name="home_block" value="1" {{ homeBlock ? 'checked' }}>
+        <label class="form-check-label" for="jpz-stores-home-block">
+          Mostra il blocco "I nostri negozi" in home (hook displayHome), con i negozi la cui pagina è pubblicata
+        </label>
+      </div>
+    </div>
+    <div class="card-footer text-right">
+      <input type="hidden" name="_token" value="{{ csrf_token(csrfIntention) }}">
+      <button type="submit" class="btn btn-primary">{{ 'Save'|trans({}, 'Admin.Actions') }}</button>
+    </div>
+  </form>
+{% endblock %}

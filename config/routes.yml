@@ -1,0 +1,23 @@
+jpz_stores_index:
+  path: /jpz/stores
+  methods: [GET]
+  defaults:
+    _controller: Jpz\Stores\Controller\Admin\StorePageController::index
+    _legacy_controller: AdminJpzStores
+    _legacy_link: AdminJpzStores
+
+jpz_stores_settings:
+  path: /jpz/stores/settings
+  methods: [POST]
+  defaults:
+    _controller: Jpz\Stores\Controller\Admin\StorePageController::settings
+    _legacy_controller: AdminJpzStores
+
+jpz_stores_edit:
+  path: /jpz/stores/{storeId}/edit
+  methods: [GET, POST]
+  requirements:
+    storeId: '\d+'
+  defaults:
+    _controller: Jpz\Stores\Controller\Admin\StorePageController::edit
+    _legacy_controller: AdminJpzStores

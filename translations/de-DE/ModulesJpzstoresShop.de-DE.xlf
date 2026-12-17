@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="modules/jpz_stores" source-language="en-US" target-language="de-DE" datatype="plaintext">
+    <body>
+      <trans-unit id="1" approved="yes">
+        <source>Address and contacts</source>
+        <target>Adresse und Kontakt</target>
+      </trans-unit>
+      <trans-unit id="2" approved="yes">
+        <source>All stores</source>
+        <target>Alle Geschäfte</target>
+      </trans-unit>
+      <trans-unit id="3" approved="yes">
+        <source>Brands you will find in store</source>
+        <target>Marken im Geschäft</target>
+      </trans-unit>
+      <trans-unit id="4" approved="yes">
+        <source>Closed</source>
+        <target>Geschlossen</target>
+      </trans-unit>
+      <trans-unit id="5" approved="yes">
+        <source>Discover %store%</source>
+        <target>%store% entdecken</target>
+      </trans-unit>
+      <trans-unit id="6" approved="yes">
+        <source>Discover the store</source>
+        <target>Geschäft entdecken</target>
+      </trans-unit>
+      <trans-unit id="7" approved="yes">
+        <source>Get directions</source>
+        <target>Route planen</target>
+      </trans-unit>
+      <trans-unit id="8" approved="yes">
+        <source>Inside the store</source>
+        <target>Im Geschäft</target>
+      </trans-unit>
+      <trans-unit id="9" approved="yes">
+        <source>Opening hours</source>
+        <target>Öffnungszeiten</target>
+      </trans-unit>
+      <trans-unit id="10" approved="yes">
+        <source>Our other stores</source>
+        <target>Unsere anderen Geschäfte</target>
+      </trans-unit>
+      <trans-unit id="11" approved="yes">
+        <source>Our stores</source>
+        <target>Unsere Geschäfte</target>
+      </trans-unit>
+      <trans-unit id="12" approved="yes">
+        <source>Preview: this page is not published yet.</source>
+        <target>Vorschau: Diese Seite ist noch nicht veröffentlicht.</target>
+      </trans-unit>
+      <trans-unit id="13" approved="yes">
+        <source>Reviews on Google</source>
+        <target>Bewertungen auf Google</target>
+      </trans-unit>
+      <trans-unit id="14" approved="yes">
+        <source>Show map</source>
+        <target>Karte anzeigen</target>
+      </trans-unit>
+      <trans-unit id="15" approved="yes">
+        <source>The map is provided by Google Maps: it is loaded only if you ask for it, and Google may set its own cookies.</source>
+        <target>Die Karte stammt von Google Maps: Sie wird nur auf Wunsch geladen, und Google kann eigene Cookies setzen.</target>
+      </trans-unit>
+      <trans-unit id="16" approved="yes">
+        <source>today</source>
+        <target>heute</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

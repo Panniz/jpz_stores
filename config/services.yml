@@ -1,0 +1,20 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Jpz\Stores\Repository\StorePageRepository: ~
+
+  Jpz\Stores\Image\StorePhotoStorage: ~
+
+  Jpz\Stores\Form\ManufacturerChoiceProvider: ~
+
+  Jpz\Stores\Form\StorePhotoType: ~
+
+  Jpz\Stores\Form\StorePageType: ~
+
+  Jpz\Stores\Controller\Admin\StorePageController:
+    public: true
+    tags:
+      - 'controller.service_arguments'

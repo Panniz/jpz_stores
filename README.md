@@ -1,0 +1,28 @@
+# jpz_stores – Pagine negozi
+
+Modulo PrestaShop 9 che crea una pagina per ogni negozio fisico, per la ricerca locale su Google.
+
+- URL multilingua sotto la pagina "Negozi" di PrestaShop: `/it/negozi/jesolo`, `/en/stores/jesolo`, `/de/<url pagina negozi in tedesco>/jesolo`.
+  Il prefisso è l'URL della pagina `stores` in *Preferenze > SEO e URL*; lo slug si sceglie per lingua.
+- Indirizzo, orari, telefono, email e coordinate vengono dai negozi del back office (*Parametri negozio > Contatti > Negozi*): si mantengono in un posto solo.
+- Per ogni negozio, da *Parametri negozio > Contatti > Pagine negozi*: pubblicata sì/no, slug, H1, meta title e description, testo (IT/EN/DE), link alla scheda Google Business, brand trattati, foto con testo alternativo per lingua.
+- Dati strutturati JSON-LD `ShoeStore` generati dai dati sopra: indirizzo, coordinate, orari (`openingHoursSpecification`, letti dal testo degli orari tipo `09:00 - 12:30`), telefono, foto, brand, `sameAs` verso la scheda Google, `hasMap`, `parentOrganization`. Il BreadcrumbList lo stampa già il tema.
+- `hreflang` con lo slug giusto per ogni lingua; uno slug di un'altra lingua fa 301 all'indirizzo corretto.
+- Pagina spenta: 404 per i visitatori, visibile solo dal link "Anteprima" del back office (token HMAC, `noindex`).
+- Mappa Google caricata solo al clic del visitatore (nessuna richiesta a Google prima); pulsante "Indicazioni stradali" verso Google Maps.
+- Foto caricate ridisegnate con GD in 1600 e 800 px, JPEG + WebP, in `img/jpz_stores/`: l'originale non si salva, quindi spariscono EXIF e posizione GPS; la rotazione EXIF dei telefoni viene applicata prima.
+- Hook:
+  - `displayStorePageLink` (personalizzato): link "Scopri il negozio" da usare nel tema, es. in `templates/cms/stores.tpl`:
+    `{hook h='displayStorePageLink' id_store=$store.id name=$store.name}`
+  - `displayHome`: blocco "I nostri negozi", spento di default (si attiva dalla pagina del modulo).
+  - `gSitemapAppendUrls`: le pagine pubblicate (con le foto) entrano nella sitemap del modulo gsitemap.
+  - `actionAfterLoadRoutes`: rotte multilingua.
+  - `actionObjectStoreDeleteAfter`: cancellando un negozio si cancellano pagina e foto.
+
+## Installazione
+
+Il modulo usa l'autoload di Composer: dopo un `git pull` serve `composer install --no-dev`. Lo zip di release (`command/make-module-release.sh jpz_stores` nel repo del sito) lo include già.
+
+All'installazione crea una pagina **spenta** per ogni negozio attivo, con slug dalla città (`jesolo`, `san-dona-di-piave`, `udine`). La disinstallazione cancella tabelle e foto.
+
+Requisiti: PrestaShop 9.0+, PHP 8.1+, estensione GD (WebP se disponibile).
