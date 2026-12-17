@@ -20,5 +20,6 @@ document.addEventListener('click', (event) => {
   iframe.title = button.textContent.trim();
   iframe.allowFullscreen = true;
 
+  container.classList.add('is-loaded');
   container.replaceChildren(iframe);
 });

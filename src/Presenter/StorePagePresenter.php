@@ -34,6 +34,8 @@ final class StorePagePresenter
 {
     private const MODULE = 'jpz_stores';
 
+    private const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
     public function __construct(
         private readonly Context $context,
         private readonly StorePageRepository $repository = new StorePageRepository(),
@@ -113,8 +115,8 @@ final class StorePagePresenter
             'city' => (string) $store->city,
             'region' => $store->id_state ? (string) (new State((int) $store->id_state))->iso_code : '',
             'country_iso' => (string) Country::getIsoById((int) $store->id_country),
-            'latitude' => $store->latitude !== null && $store->latitude !== '' ? (float) $store->latitude : null,
-            'longitude' => $store->longitude !== null && $store->longitude !== '' ? (float) $store->longitude : null,
+            'latitude' => $this->coordinate($store->latitude),
+            'longitude' => $this->coordinate($store->longitude),
             'phone' => trim((string) $store->phone),
             'email' => trim((string) $store->email),
             'hours' => $hours,
@@ -247,8 +249,12 @@ final class StorePagePresenter
     private function presentHours(mixed $presentedStore): array
     {
         $today = (int) date('N') - 1;
+        $translator = $this->context->getTranslator();
         $hours = [];
         foreach ($presentedStore['business_hours'] as $index => $day) {
+            // Nomi dei giorni dal dominio del modulo: le traduzioni del core
+            // (Shop.Theme.Global) non sempre sono installate.
+            $day['day'] = $translator->trans(self::DAY_NAMES[$index] ?? (string) $day['day'], [], 'Modules.Jpzstores.Shop');
             $values = array_values(array_filter(
                 array_map('trim', array_map('strval', (array) ($day['hours'] ?? []))),
                 static fn (string $value): bool => $value !== ''
@@ -285,6 +291,19 @@ final class StorePagePresenter
         }
 
         return $row;
+    }
+
+    /**
+     * Coordinata come testo con al massimo 6 decimali (circa 10 cm): con
+     * serialize_precision alta json_encode stamperebbe 46.063699999999997.
+     */
+    private function coordinate(mixed $value): ?string
+    {
+        if ($value === null || $value === '' || !is_numeric($value)) {
+            return null;
+        }
+
+        return rtrim(rtrim(number_format((float) $value, 6, '.', ''), '0'), '.');
     }
 
     private function getMapQuery(Store $store): string

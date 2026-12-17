@@ -11,7 +11,10 @@
       </div>
     {/if}
 
+    {* Senza foto né testo la colonna principale sarebbe vuota: la scheda e la mappa si affiancano. *}
+    {$jpz_has_main = $jpz_store.photos || $jpz_store.content}
     <div class="row g-4 g-lg-5">
+      {if $jpz_has_main}
       <div class="col-lg-7">
         {if $jpz_store.photos}
           {$cover = $jpz_store.photos[0]}
@@ -53,8 +56,9 @@
           </section>
         {/if}
       </div>
+      {/if}
 
-      <aside class="col-lg-5">
+      <aside class="{if $jpz_has_main}col-lg-5{else}col-lg-6{/if}">
         <div class="jpz-store__card card">
           <div class="card-body">
             <h2 class="h5">{l s='Address and contacts' d='Modules.Jpzstores.Shop'}</h2>
@@ -108,15 +112,16 @@
           </div>
         </div>
 
-        <div class="jpz-store__map mt-4" data-jpz-store-map="{$jpz_store.map_embed_url}">
-          <p class="small mb-2">
-            {l s='The map is provided by Google Maps: it is loaded only if you ask for it, and Google may set its own cookies.' d='Modules.Jpzstores.Shop'}
-          </p>
-          <button type="button" class="btn btn-outline-secondary btn-sm" data-jpz-store-map-button>
-            {l s='Show map' d='Modules.Jpzstores.Shop'}
-          </button>
-        </div>
+        {if $jpz_has_main}
+          {include file='module:jpz_stores/views/templates/front/_map.tpl'}
+        {/if}
       </aside>
+
+      {if !$jpz_has_main}
+        <div class="col-lg-6">
+          {include file='module:jpz_stores/views/templates/front/_map.tpl'}
+        </div>
+      {/if}
     </div>
 
     {if $jpz_store.brands}

@@ -66,6 +66,34 @@
         <source>today</source>
         <target>oggi</target>
       </trans-unit>
+      <trans-unit id="17" approved="yes">
+        <source>Monday</source>
+        <target>Lunedì</target>
+      </trans-unit>
+      <trans-unit id="18" approved="yes">
+        <source>Tuesday</source>
+        <target>Martedì</target>
+      </trans-unit>
+      <trans-unit id="19" approved="yes">
+        <source>Wednesday</source>
+        <target>Mercoledì</target>
+      </trans-unit>
+      <trans-unit id="20" approved="yes">
+        <source>Thursday</source>
+        <target>Giovedì</target>
+      </trans-unit>
+      <trans-unit id="21" approved="yes">
+        <source>Friday</source>
+        <target>Venerdì</target>
+      </trans-unit>
+      <trans-unit id="22" approved="yes">
+        <source>Saturday</source>
+        <target>Sabato</target>
+      </trans-unit>
+      <trans-unit id="23" approved="yes">
+        <source>Sunday</source>
+        <target>Domenica</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

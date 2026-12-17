@@ -66,6 +66,34 @@
         <source>today</source>
         <target>heute</target>
       </trans-unit>
+      <trans-unit id="17" approved="yes">
+        <source>Monday</source>
+        <target>Montag</target>
+      </trans-unit>
+      <trans-unit id="18" approved="yes">
+        <source>Tuesday</source>
+        <target>Dienstag</target>
+      </trans-unit>
+      <trans-unit id="19" approved="yes">
+        <source>Wednesday</source>
+        <target>Mittwoch</target>
+      </trans-unit>
+      <trans-unit id="20" approved="yes">
+        <source>Thursday</source>
+        <target>Donnerstag</target>
+      </trans-unit>
+      <trans-unit id="21" approved="yes">
+        <source>Friday</source>
+        <target>Freitag</target>
+      </trans-unit>
+      <trans-unit id="22" approved="yes">
+        <source>Saturday</source>
+        <target>Samstag</target>
+      </trans-unit>
+      <trans-unit id="23" approved="yes">
+        <source>Sunday</source>
+        <target>Sonntag</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
