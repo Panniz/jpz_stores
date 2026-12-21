@@ -42,7 +42,7 @@ class Jpz_Stores extends Module
     {
         $this->name = 'jpz_stores';
         $this->tab = 'front_office_features';
-        $this->version = '1.1.0';
+        $this->version = '1.2.0';
         $this->author = 'Jacopo Zane';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -52,6 +52,15 @@ class Jpz_Stores extends Module
         $this->displayName = $this->trans('JPZ Pagine negozi', [], 'Modules.Jpzstores.Admin');
         $this->description = $this->trans('Una pagina per ogni negozio fisico, con orari, mappa, foto, brand e dati strutturati ShoeStore.', [], 'Modules.Jpzstores.Admin');
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => _PS_VERSION_];
+    }
+
+    /**
+     * Fa trovare al server MCP di PrestaShop (ps_mcp_server) gli strumenti
+     * in src/Mcp: elenco, lettura e modifica delle pagine negozio.
+     */
+    public function isMcpCompliant(): bool
+    {
+        return true;
     }
 
     public function isUsingNewTranslationSystem(): bool

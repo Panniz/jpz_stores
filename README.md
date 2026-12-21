@@ -19,6 +19,28 @@ Modulo PrestaShop 9 che crea una pagina per ogni negozio fisico, per la ricerca 
   - `actionAfterLoadRoutes`: rotte multilingua.
   - `actionObjectStoreDeleteAfter`: cancellando un negozio si cancellano pagina e foto.
 
+## Strumenti MCP
+
+Se è installato il modulo **PrestaShop MCP Server** (`ps_mcp_server`), il modulo gli aggiunge tre strumenti
+(il client li vede come `jpz_stores-list_store_pages` ecc.):
+
+| Strumento | Cosa fa | Scrive? |
+|---|---|---|
+| `list_store_pages` | Negozi del back office con lo stato della pagina: attiva, slug, H1, se meta, testo, link Google, brand e foto sono compilati, URL pubblico. | No |
+| `get_store_page` | Tutti i campi di una pagina in ogni lingua, URL pubblico e di anteprima, brand, foto con didascalie, più indirizzo, telefono e coordinate del negozio (solo lettura). | No |
+| `update_store_page` | Modifica `active`, `slug`, `title`, `meta_title`, `meta_description`, `content` (HTML), `google_business_url`, `manufacturers` (sostituisce l'elenco), didascalie e posizione delle foto. | Sì |
+
+- Cambiano solo i campi e le lingue inviati; le lingue si indicano con il codice ISO o l'ID.
+- Stesse regole del back office: slug nel formato delle rotte e unico per lingua, lunghezze delle colonne, HTML pulito
+  (`Validate::isCleanHtml`), titoli e meta senza HTML, link Google solo `https`, brand esistenti. Prima si valida tutto:
+  con un solo valore sbagliato non si salva niente e l'errore li elenca tutti.
+- Per attivare una pagina serve l'H1 in ogni lingua attiva.
+- Le foto si caricano solo dal back office.
+
+Dopo l'installazione o l'aggiornamento svuotare la cache del server MCP (`.mcp/cache` nel modulo `ps_mcp_server`)
+e riconnettere il client. Test: `php modules/jpz_stores/tests/mcp-tools.php <id_negozio>` dentro il container di
+sviluppo (scrive sul database e alla fine ripristina la pagina).
+
 ## Installazione
 
 Il modulo usa l'autoload di Composer: dopo un `git pull` serve `composer install --no-dev`. Lo zip di release (`command/make-module-release.sh jpz_stores` nel repo del sito) lo include già.
