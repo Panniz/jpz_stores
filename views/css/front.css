@@ -1,13 +1,159 @@
+/* Pagina del negozio ------------------------------------------------------ */
+
+.jpz-store {
+  --jpz-gap: 2rem;
+  --jpz-border: var(--clr-grey--light, #e3e3e3);
+  --jpz-radius: .5rem;
+  padding-bottom: 1rem;
+}
+
+.jpz-store__layout {
+  display: grid;
+  gap: var(--jpz-gap);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "intro"
+    "aside"
+    "main";
+}
+
+.jpz-store__intro { grid-area: intro; }
+.jpz-store__aside { grid-area: aside; }
+.jpz-store__main { grid-area: main; }
+
+.jpz-store__intro,
+.jpz-store__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jpz-gap);
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .jpz-store {
+    --jpz-gap: 2.5rem;
+  }
+
+  .jpz-store__layout {
+    column-gap: 4rem;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    /* La seconda riga prende lo spazio in più: niente buchi sotto il testo. */
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "intro aside"
+      "main aside";
+  }
+
+  .jpz-store__layout--no-intro {
+    grid-template-rows: auto;
+    grid-template-areas: "main aside";
+  }
+
+  .jpz-store__aside {
+    align-self: start;
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.jpz-store__heading {
+  margin-bottom: 1rem;
+}
+
+/* Presentazione */
+
+.jpz-store__cover {
+  margin: 0;
+}
+
+.jpz-store__cover-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--jpz-radius);
+}
+
+.jpz-store__content {
+  max-width: 42em;
+  line-height: 1.65;
+}
+
+.jpz-store__content p:last-child {
+  margin-bottom: 0;
+}
+
+.jpz-store__content > p:first-child {
+  font-size: 1.125rem;
+}
+
+/* Scheda contatti e orari */
+
+.jpz-store__card {
+  padding: 1.75rem;
+  border: 1px solid var(--jpz-border);
+  border-radius: var(--jpz-radius);
+  background: #fff;
+}
+
+.jpz-store__address {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.jpz-store__contacts {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
 .jpz-store__contacts li {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: .625rem;
   margin-bottom: .5rem;
+}
+
+.jpz-store__contacts .material-icons {
+  font-size: 1.25rem;
+}
+
+.jpz-store__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--jpz-border);
+}
+
+.jpz-store__hours {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jpz-store__hours th,
+.jpz-store__hours td {
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--jpz-border);
+  vertical-align: top;
+}
+
+.jpz-store__hours tr:last-child th,
+.jpz-store__hours tr:last-child td {
+  border-bottom: 0;
 }
 
 .jpz-store__hours th {
   font-weight: 400;
-  padding-left: 0;
+}
+
+.jpz-store__hours td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.jpz-store__range {
+  display: block;
 }
 
 .jpz-store__today th,
@@ -15,23 +161,25 @@
   font-weight: 700;
 }
 
-.jpz-store__thumb,
-.jpz-stores-home__photo {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  width: 100%;
+.jpz-store__note {
+  margin: .75rem 0 0;
+  font-size: .875rem;
+  opacity: .75;
 }
 
-.jpz-store__brand-list .list-inline-item {
-  margin-bottom: .5rem;
-}
+/* Mappa */
 
 .jpz-store__map-link {
   position: relative;
+  display: block;
 }
 
-.jpz-store__map-link img {
-  border: 1px solid var(--bs-border-color, #dee2e6);
+.jpz-store__map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--jpz-border);
+  border-radius: var(--jpz-radius);
 }
 
 .jpz-store__map-cta {
@@ -49,4 +197,78 @@
 .jpz-store__map-link:hover .jpz-store__map-cta,
 .jpz-store__map-link:focus .jpz-store__map-cta {
   text-decoration: underline;
+}
+
+.jpz-store__map-credits {
+  margin: .375rem 0 0;
+  font-size: .75rem;
+  opacity: .7;
+}
+
+/* Brand */
+
+.jpz-store__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jpz-store__chip {
+  display: inline-block;
+  padding: .4rem .9rem;
+  border: 1px solid var(--jpz-border);
+  border-radius: 999px;
+  color: inherit;
+  font-size: .875rem;
+  text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.jpz-store__chip:hover,
+.jpz-store__chip:focus {
+  border-color: currentColor;
+  color: inherit;
+}
+
+/* Foto */
+
+.jpz-store__thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: .5rem;
+}
+
+.jpz-store__thumb-item {
+  margin: 0;
+}
+
+.jpz-store__thumb,
+.jpz-stores-home__photo {
+  display: block;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+  border-radius: var(--jpz-radius, .5rem);
+}
+
+/* Altri negozi */
+
+.jpz-store__others {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--jpz-border);
+}
+
+.jpz-store__others-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
