@@ -8,6 +8,7 @@ use Configuration;
 use Db;
 use Jpz\Stores\Image\StorePhotoStorage;
 use Jpz\Stores\Repository\StorePageRepository;
+use Jpz\Stores\Routing\StorePageRoutes;
 use Language;
 use Module;
 use Store;
@@ -32,6 +33,7 @@ final class Installer
     {
         return $this->installTables()
             && $this->installTab($module)
+            && $this->hideControllerMeta()
             && Configuration::updateValue(self::CONFIG_HOME_BLOCK, 0)
             && $this->createDraftPages();
     }
@@ -91,6 +93,22 @@ final class Installer
         }
 
         return true;
+    }
+
+    /**
+     * PrestaShop registra il controller `store` tra le pagine di SEO e URL come
+     * "configurabile", ma da solo non ha un URL: serve lo slug del negozio.
+     * gsitemap chiede il link di ogni pagina configurabile e la rigenerazione
+     * della sitemap finiva in errore 500. Nella sitemap le pagine dei singoli
+     * negozi entrano da hookGSitemapAppendUrls().
+     */
+    public function hideControllerMeta(): bool
+    {
+        return Db::getInstance()->update(
+            'meta',
+            ['configurable' => 0],
+            'page = \'' . pSQL(StorePageRoutes::ROUTE_NAME) . '\''
+        );
     }
 
     /**
